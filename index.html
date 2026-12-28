@@ -89,6 +89,7 @@
 }
 </script>
 
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root{
     --bg:#EEF1F2;
@@ -202,7 +203,7 @@
   .brand .glyph{width:26px;height:26px;flex:none}
   .brand small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.56rem;letter-spacing:.24em;color:var(--ink-faint);font-weight:400;text-transform:uppercase;margin-top:1px}
   .nav-links{margin-left:auto;display:flex;gap:26px;align-items:center}
-  .nav-links a{font-size:.85rem;text-decoration:none;color:var(--ink-soft);font-weight:500;transition:color .18s}
+  .nav-links a{white-space:nowrap;font-size:.85rem;text-decoration:none;color:var(--ink-soft);font-weight:500;transition:color .18s}
   .nav-links a:hover{color:var(--teal)}
   .nav-cta{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.04em;padding:8px 15px;border:1px solid var(--line-strong);border-radius:8px;text-decoration:none;color:var(--ink);transition:.18s;white-space:nowrap}
   .nav-cta:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-wash)}
@@ -224,11 +225,11 @@
     .nav-links a:hover{background:var(--surface-2)}
     .nav-cta{display:none}
   }
-  /* above 860px the nav is measured by JS (fitNav): if the full row would run past the viewport, first .fit-tight, then .fit-collapse */
-  header.nav.fit-tight .nav-in{gap:12px}
+  /* above 860px the nav is measured by JS (fitNav): if the one-line row would run past the viewport, first .fit-tight, then .fit-wrap (two-line links), then .fit-collapse */
+  header.nav.fit-tight .nav-in{gap:12px;width:max-content;min-width:min(100%,var(--maxw));max-width:100%}
   header.nav.fit-tight .nav-links{gap:14px}
   header.nav.fit-tight .nav-links a{font-size:.8rem}
-  .nav-links a.nw{white-space:nowrap}
+  header.nav.fit-wrap .nav-links a:not(.nw){white-space:normal}
   header.nav.fit-tight .brand small{letter-spacing:.12em}
   header.nav.fit-tight .nav-cta{padding:8px 11px}
   header.nav.fit-tight .lang-btn svg{display:none}
@@ -295,7 +296,7 @@
 
   /* ---------- SECTIONS ---------- */
   section{padding:66px 0;border-top:1px solid var(--line)}
-  .sec-head{max-width:60ch}
+  .sec-head{max-width:60ch;margin-bottom:32px}
   .sec-head h2{margin-top:14px}
   .sec-head .intro{margin-top:16px;color:var(--ink-soft);font-size:1.06rem}
 
@@ -399,7 +400,7 @@
   .stack{display:flex;flex-direction:column;gap:10px;position:relative;max-width:640px;margin:8px auto 0}
   .layer{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:var(--shadow);position:relative}
   .layer .li{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-faint);width:26px;flex:none}
-  .layer .lname{font-family:"Saira SemiCondensed";font-weight:600;font-size:1.05rem}
+  .layer .lname{font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif;font-weight:600;font-size:1.05rem}
   .layer .ld{margin-left:auto;font-size:.82rem;color:var(--ink-soft);text-align:right;max-width:44%}
   @media(max-width:600px){.layer .ld{display:none}}
   .layer.core{border-color:var(--teal);background:linear-gradient(180deg,var(--teal-wash),var(--surface));box-shadow:var(--shadow-lift)}
@@ -426,7 +427,7 @@
   .pub .kw{margin-top:20px;display:flex;flex-wrap:wrap;gap:7px}
   .pub .refbar{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
   .pub .refbar div{font-family:"IBM Plex Mono",monospace;line-height:1.38}
-  .pub .refbar .rn{font-size:1.5rem;color:var(--teal);font-weight:500;font-family:"Saira SemiCondensed"}
+  .pub .refbar .rn{font-size:1.5rem;color:var(--teal);font-weight:500;font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif}
   .pub .refbar .rl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
 
   /* CTA */
@@ -449,8 +450,8 @@
   .foot .flinks a:hover{color:var(--teal)}
   .foot-base{max-width:var(--maxw);margin:34px auto 0;padding:20px 28px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-faint)}
 
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  /* reveal (hidden only when scripts run; :where keeps the original specificity) */
+  :where(.js) .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -477,14 +478,14 @@
   /* ---------- FAQ ---------- */
   .faq-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
   .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-  .faq-q{width:100%;display:flex;align-items:center;gap:16px;padding:20px 24px;background:none;border:none;cursor:pointer;text-align:left;color:var(--ink);font-family:"Saira SemiCondensed";font-weight:600;font-size:1.12rem;transition:color .16s}
+  .faq-q{width:100%;display:flex;align-items:center;gap:16px;padding:20px 24px;background:none;border:none;cursor:pointer;text-align:left;color:var(--ink);font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif;font-weight:600;font-size:1.12rem;transition:color .16s}
   .faq-q:hover{color:var(--teal)}
   .faq-q .qi{margin-left:auto;flex:none;width:22px;height:22px;position:relative;transition:transform .25s}
   .faq-q .qi::before,.faq-q .qi::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--teal);border-radius:2px}
   .faq-q .qi::before{width:14px;height:2px}
   .faq-q .qi::after{width:2px;height:14px;transition:transform .25s}
   .faq-item.open .faq-q .qi::after{transform:translate(-50%,-50%) scaleY(0)}
-  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  :where(.js) .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
   .faq-a p{padding:0 24px 22px;color:var(--ink-soft);font-size:.98rem;max-width:76ch}
   .faq-a p b{color:var(--ink);font-weight:600}
 
@@ -507,13 +508,13 @@
   .hw-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;border:1px dashed var(--line-strong);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:.58rem;color:var(--ink-faint);letter-spacing:.12em;text-transform:uppercase;padding:0 14px}
   .hw-panel{min-height:230px;display:flex;flex-direction:column}
   .hw-steps{position:relative;flex:1}
-  .hw-step{display:none}
+  :where(.js) .hw-step{display:none}
   .hw-step.active{display:block}
   .hw-step.anim{animation:hwFade .45s cubic-bezier(.2,.7,.2,1)}
   @keyframes hwFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .hw-step .hnum{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;color:var(--teal)}
   .hw-step.hot .hnum{color:var(--ember)}
-  .hw-step h3{font-size:1.7rem;margin:10px 0 12px;font-family:"Saira SemiCondensed";font-weight:600}
+  .hw-step h3{font-size:1.7rem;margin:10px 0 12px;font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif;font-weight:600}
   .hw-step p{color:var(--ink-soft);font-size:1.02rem;max-width:42ch}
   .hw-step .hdet{margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;color:var(--ink);padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);display:inline-block}
   .hw-step.hot .hdet{color:var(--ember)}
@@ -566,13 +567,13 @@
   .member.lead{position:relative;overflow:hidden}
   .member.lead::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--ember),var(--teal))}
   .m-top{display:flex;gap:20px;align-items:flex-start}
-  .avatar{width:74px;height:74px;border-radius:16px;flex:none;background:linear-gradient(150deg,var(--ember-wash),var(--teal-wash));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:"Saira SemiCondensed";font-weight:700;font-size:1.7rem;color:var(--teal);letter-spacing:.02em}
-  .m-name{font-family:"Saira SemiCondensed";font-weight:700;font-size:1.5rem;line-height:1.1}
+  .avatar{width:74px;height:74px;border-radius:16px;flex:none;background:linear-gradient(150deg,var(--ember-wash),var(--teal-wash));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif;font-weight:700;font-size:1.7rem;color:var(--teal);letter-spacing:.02em}
+  .m-name{font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif;font-weight:700;font-size:1.5rem;line-height:1.1}
   .m-role{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.06em;color:var(--teal);margin-top:6px}
   .m-loc{font-size:.82rem;color:var(--ink-faint);margin-top:6px;display:flex;align-items:center;gap:6px}
   .m-bio{color:var(--ink-soft);font-size:.95rem;margin-top:18px}
   .m-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-  .m-stats .ms .mn{font-family:"Saira SemiCondensed";font-weight:700;font-size:1.5rem;color:var(--ink);line-height:1}
+  .m-stats .ms .mn{font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif;font-weight:700;font-size:1.5rem;color:var(--ink);line-height:1}
   .m-stats .ms .ml{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px}
   .m-chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:7px}
   .m-chips span{font-family:"IBM Plex Mono",monospace;font-size:.7rem;padding:5px 11px;border:1px solid var(--line);border-radius:100px;color:var(--ink-soft);background:var(--surface-2)}
@@ -609,7 +610,7 @@
   .cookie-in{pointer-events:auto;max-width:920px;width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow-lift);padding:22px 24px}
   .cookie-top{display:flex;gap:18px;align-items:flex-start}
   .cookie-ico{width:38px;height:38px;border-radius:10px;flex:none;background:var(--teal-wash);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--teal)}
-  .cookie h4{font-family:"Saira SemiCondensed";font-weight:600;font-size:1.15rem;margin:0 0 5px}
+  .cookie h4{font-family:"Saira SemiCondensed","IBM Plex Sans",sans-serif;font-weight:600;font-size:1.15rem;margin:0 0 5px}
   .cookie p{font-size:.88rem;color:var(--ink-soft);margin:0}
   .cookie p a{color:var(--teal);text-decoration:none}
   .cookie p a:hover{text-decoration:underline}
@@ -622,6 +623,16 @@
   .cbtn.primary:hover{background:var(--teal-bright)}
   .cbtn.link{border:none;background:none;padding:10px 6px;color:var(--ink-soft)}
   .cbtn.link:hover{color:var(--teal)}
+  @media(max-width:600px){
+    .cookie{padding:10px}
+    .cookie-in{padding:14px 16px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto}
+    .cookie-ico{display:none}
+    .cookie h4{font-size:1.05rem;line-height:1.25}
+    .cookie p{font-size:.84rem;line-height:1.45}
+    .cookie-actions{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;margin-top:6px;gap:4px 8px}
+    .cbtn{padding:9px 8px;line-height:1.3}
+    .cbtn.link,#cookieSave{grid-column:1/-1}
+  }
   .cookie-prefs{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:none;flex-direction:column;gap:2px}
   .cookie-prefs.open{display:flex}
   .pref{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -2037,14 +2048,17 @@ Object.assign(window.I18N.ru, {
         var wasCollapsed=navBar.classList.contains('fit-collapse');
         var links=navLinks.querySelectorAll('a');
         for(var i=0;i<links.length;i++){links[i].classList.remove('nw');links[i].style.width='';}
-        navBar.classList.remove('fit-tight','fit-collapse');
+        navBar.classList.remove('fit-tight','fit-wrap','fit-collapse');
         if(wide.matches&&overflows()){
           navBar.classList.add('fit-tight');
-          if(overflows()) navBar.classList.add('fit-collapse');
+          if(overflows()){
+            navBar.classList.add('fit-wrap');
+            if(overflows()){navBar.classList.remove('fit-wrap');navBar.classList.add('fit-collapse');}
+          }
         }
         if(wasCollapsed&&!navBar.classList.contains('fit-collapse')&&wide.matches) closeNav();
         // a wrapped link keeps its one-line box width: keep it on one line where the row still fits, else shrink the box to its longest line
-        if(!wide.matches||navBar.classList.contains('fit-collapse')) return;
+        if(!navBar.classList.contains('fit-wrap')) return;
         for(var j=0;j<links.length;j++){
           var a=links[j],rg=document.createRange();rg.selectNodeContents(a);
           var rs=rg.getClientRects(),line=0;for(var k=0;k<rs.length;k++) line=Math.max(line,rs[k].width);
