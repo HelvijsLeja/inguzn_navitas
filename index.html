@@ -99,13 +99,13 @@
     --surface-2:#F2F5F5;
     --ink:#0D1A20;
     --ink-soft:#47585F;
-    --ink-faint:#7C8B90;
+    --ink-faint:#5A6A70;
     --line:#D4DCDE;
     --line-strong:#BFC9CC;
-    --teal:#0B7E80;
+    --teal:#0A7173;
     --teal-bright:#0E9B9D;
     --teal-wash:rgba(11,126,128,0.09);
-    --ember:#C9531B;
+    --ember:#AF4614;
     --ember-bright:#DB5A1E;
     --ember-wash:rgba(201,83,27,0.10);
     --shadow:0 1px 2px rgba(13,26,32,.05),0 12px 34px -18px rgba(13,26,32,.22);
@@ -121,7 +121,7 @@
       --surface-2:#132A30;
       --ink:#E7EEEF;
       --ink-soft:#9FB2B7;
-      --ink-faint:#697E84;
+      --ink-faint:#869BA1;
       --line:#1D3239;
       --line-strong:#274149;
       --teal:#3BC7C7;
@@ -141,7 +141,7 @@
     --surface-2:#132A30;
     --ink:#E7EEEF;
     --ink-soft:#9FB2B7;
-    --ink-faint:#697E84;
+    --ink-faint:#869BA1;
     --line:#1D3239;
     --line-strong:#274149;
     --teal:#3BC7C7;
@@ -639,10 +639,12 @@
   .switch input:checked+.slider{background:var(--teal)}
   .switch input:checked+.slider::before{transform:translateX(19px)}
   .switch input:disabled+.slider{opacity:.55;cursor:not-allowed}
+  .skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:var(--bg);color:var(--ink);padding:11px 16px;border-radius:6px;font-weight:600}.skip-link:focus{left:8px}
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a href="#top" class="brand" style="text-decoration:none;color:inherit">
@@ -683,7 +685,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <!-- HERO -->
   <div class="hero">
@@ -1391,8 +1393,9 @@
           <h3><span class="pn">04</span> <span data-i18n="pr.t4">Sharing &amp; retention</span></h3>
           <ul>
             <li data-i18n="pr.t4a">We never sell your data. It is shared only with processors that operate the site and analytics under data-processing agreements.</li>
-            <li data-i18n="pr.t4b">Enquiry data is kept only as long as needed to handle your request or our business relationship, then deleted.</li>
-            <li data-i18n="pr.t4c">Some processors may operate outside the EU under appropriate safeguards.</li>
+            <li data-i18n="pr.t4b">Enquiry data is deleted no later than 24 months after our last correspondence, unless it becomes part of a contract or must be kept by law.</li>
+            <li data-i18n="pr.t4c">GitHub and Google process data in the USA on the basis of the EU-U.S. Data Privacy Framework.</li>
+            <li data-i18n="pr.t4d">Recipients: GitHub, Inc. hosts this website and logs visitor IP addresses for security; Google Ireland Ltd provides analytics, only if you consent; our e-mail service provider handles the messages you send us.</li>
           </ul>
         </div>
         <div class="pv">
@@ -1401,11 +1404,11 @@
         </div>
         <div class="pv">
           <h3><span class="pn">06</span> <span data-i18n="pr.t6">Contact the controller</span></h3>
-          <p><b style="color:var(--ink)">Inguz Navitas SIA</b><br>Riga, Latvia<br><span data-i18n="pr.t6a">Contact</span>: <a href="mailto:hello@inguznavitas.com">hello@inguznavitas.com</a></p>
+          <p><b style="color:var(--ink)">Inguz Navitas SIA</b><br><span data-i18n="pr.reg">Reg. No.</span> 40203646345<br>Vēlavu iela 33, Rīga, LV-1030, Latvia<br><span data-i18n="pr.t6a">Contact</span>: <a href="mailto:hello@inguznavitas.com">hello@inguznavitas.com</a></p>
         </div>
       </div>
       <div class="pv-meta reveal">
-        <span data-i18n="pr.m1">Last updated · 28 August 2026</span>
+        <span data-i18n="pr.m1">Last updated · 28 December 2026</span>
         <span data-i18n="pr.m2">Controller · Inguz Navitas SIA</span>
         <span data-i18n="pr.m3">Jurisdiction · Latvia, EU (GDPR)</span>
       </div>
@@ -1456,7 +1459,7 @@
     </div>
   </div>
   <div class="foot-base">
-    <span>Inguz Navitas SIA · Riga, Latvia</span>
+    <span>Inguz Navitas SIA · 40203646345 · Vēlavu iela 33, Rīga, LV-1030</span>
     <span>PINNs · Digital Twins · Predictive Control · Optimization</span>
   </div>
 </footer>
@@ -1505,6 +1508,9 @@ window.I18N = {
   de: {}, lv: {}, ru: {}
 };
 Object.assign(window.I18N.de, {
+  "skip": "Zum Inhalt springen",
+  "pr.reg": "Reg.-Nr.",
+  "pr.t4d": "Empfänger: GitHub, Inc. hostet diese Website und protokolliert aus Sicherheitsgründen die IP-Adressen der Besucher; Google Ireland Ltd stellt die Analyse bereit, nur mit Ihrer Einwilligung; unser E-Mail-Dienstleister verarbeitet Ihre Nachrichten.",
   "brand.tag":"Physik-informierte KI",
   "nav.how":"Funktionsweise","nav.technology":"Technologie","nav.twin":"Digitaler Zwilling","nav.applications":"Anwendungen","nav.approach":"Vorgehen","nav.faq":"FAQ","nav.team":"Team","nav.cta":"Prozess besprechen",
   "how.eyebrow":"Funktionsweise","how.h2":"Ein geschlossener Regelkreis, sechs Schritte.","how.intro":"Verfolgen Sie, wie eine Messung den prädiktiven Regelkreis durchläuft — von der physischen Anlage über den PINN-Zwilling bis zur Aktion, die auf den Prozess zurückwirkt.","how.center":"Geschlossener prädiktiver Kreis",
@@ -1650,10 +1656,10 @@ Object.assign(window.I18N.de, {
   "pr.t1":"Was wir erheben","pr.t1a":"Kontaktdaten, die Sie uns senden — Name, E-Mail und Nachrichteninhalt —, wenn Sie uns zu einem Projekt kontaktieren.","pr.t1b":"Technische Daten — IP-Adresse, Browsertyp und aufgerufene Seiten — nur über Cookies erhoben, denen Sie zustimmen.","pr.t1c":"Wir erheben keine besonderen Kategorien personenbezogener Daten und erheben wissentlich keine Daten von Kindern.",
   "pr.t2":"Warum wir sie verarbeiten","pr.t2a":"Um Anfragen zu beantworten und mögliche Ingenieurarbeiten zu besprechen (berechtigtes Interesse / vorvertragliche Maßnahmen).","pr.t2b":"Um die Nutzung der Website zu verstehen und zu verbessern — Analyse nur mit Ihrer Einwilligung.","pr.t2c":"Um rechtliche und buchhalterische Pflichten zu erfüllen, soweit zutreffend.",
   "pr.t3":"Cookies & Analyse","pr.t3p":"Unbedingt erforderliche Cookies halten die Website funktionsfähig und speichern Ihre Cookie-Wahl. Analyse-Cookies (z. B. Google Analytics) werden erst nach Ihrer Einwilligung gesetzt und laden bis dahin keine Tracking-Skripte. Sie können Ihre Wahl jederzeit ändern.","pr.t3link":"Cookie-Einstellungen öffnen →",
-  "pr.t4":"Weitergabe & Speicherung","pr.t4a":"Wir verkaufen Ihre Daten nie. Sie werden nur an Auftragsverarbeiter weitergegeben, die die Website und Analyse unter Auftragsverarbeitungsverträgen betreiben.","pr.t4b":"Anfragedaten werden nur so lange gespeichert, wie es für Ihre Anfrage oder unsere Geschäftsbeziehung nötig ist, und dann gelöscht.","pr.t4c":"Einige Auftragsverarbeiter können unter geeigneten Garantien außerhalb der EU tätig sein.",
+  "pr.t4":"Weitergabe & Speicherung","pr.t4a":"Wir verkaufen Ihre Daten nie. Sie werden nur an Auftragsverarbeiter weitergegeben, die die Website und Analyse unter Auftragsverarbeitungsverträgen betreiben.","pr.t4b":"Anfragedaten werden spätestens 24 Monate nach unserer letzten Korrespondenz gelöscht, sofern sie nicht Teil eines Vertrags werden oder gesetzlich aufbewahrt werden müssen.","pr.t4c":"GitHub und Google verarbeiten Daten in den USA auf Grundlage des EU-U.S. Data Privacy Framework.",
   "pr.t5":"Ihre Rechte","pr.t5p":"Nach der DSGVO können Sie Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, die Verarbeitung einschränken oder ihr widersprechen und Datenübertragbarkeit verlangen. Sie können außerdem Ihre Einwilligung widerrufen und Beschwerde bei der lettischen Datenschutzbehörde (Datu valsts inspekcija) einlegen.",
   "pr.t6":"Verantwortlichen kontaktieren","pr.t6a":"Kontakt",
-  "pr.m1":"Zuletzt aktualisiert · 28. August 2026","pr.m2":"Verantwortlicher · Inguz Navitas SIA","pr.m3":"Anwendbares Recht · Lettland, EU (DSGVO)",
+  "pr.m1":"Zuletzt aktualisiert · 28. Dezember 2026","pr.m2":"Verantwortlicher · Inguz Navitas SIA","pr.m3":"Anwendbares Recht · Lettland, EU (DSGVO)",
   "foot.about":"Physik-informierte KI für komplexe industrielle Prozesse. Wir verbinden Physik, Daten und künstliche Intelligenz, um vorherzusagen, zu optimieren und zu regeln.",
   "foot.company":"Unternehmen","foot.legal":"Rechtliches","foot.cookie":"Cookie-Einstellungen",
   "ck.title":"Ihre Privatsphäre ist uns wichtig",
@@ -1663,6 +1669,9 @@ Object.assign(window.I18N.de, {
   "ck.prefs":"Einstellungen","ck.nec.btn":"Nur erforderliche","ck.save":"Auswahl speichern","ck.all":"Alle akzeptieren"
 });
 Object.assign(window.I18N.lv, {
+  "skip": "Pāriet uz saturu",
+  "pr.reg": "Reģ. Nr.",
+  "pr.t4d": "Saņēmēji: GitHub, Inc. mitina šo vietni un drošības nolūkos reģistrē apmeklētāju IP adreses; Google Ireland Ltd nodrošina analītiku tikai ar jūsu piekrišanu; mūsu e-pasta pakalpojumu sniedzējs apstrādā jūsu nosūtītos ziņojumus.",
   "brand.tag":"Fizikas informēts MI",
   "nav.how":"Kā tas darbojas","nav.technology":"Tehnoloģija","nav.twin":"Digitālais dvīnis","nav.applications":"Pielietojumi","nav.approach":"Pieeja","nav.faq":"BUJ","nav.team":"Komanda","nav.cta":"Pārrunāt procesu",
   "how.eyebrow":"Kā tas darbojas","how.h2":"Viena slēgta cilpa, seši soļi.","how.intro":"Vēro, kā mērījums ceļo pa prognozējošās vadības cilpu — no fiziskās iekārtas, caur PINN dvīni, līdz darbībai, kas tiek pielietota atpakaļ procesā.","how.center":"Slēgta prognozējošā cilpa",
@@ -1808,10 +1817,10 @@ Object.assign(window.I18N.lv, {
   "pr.t1":"Ko mēs vācam","pr.t1a":"Kontaktinformāciju, ko mums sūtāt — vārdu, e-pastu un ziņas saturu —, kad sazināties par projektu.","pr.t1b":"Tehniskos datus — IP adresi, pārlūka veidu un apskatītās lapas —, kas tiek vākti tikai caur sīkfailiem, kuriem piekrītat.","pr.t1c":"Mēs nevācam īpašu kategoriju personas datus un apzināti nevācam bērnu datus.",
   "pr.t2":"Kāpēc mēs tos apstrādājam","pr.t2a":"Lai atbildētu uz jautājumiem un pārrunātu iespējamos inženierdarbus (leģitīmās intereses / pasākumi pirms līguma noslēgšanas).","pr.t2b":"Lai izprastu un uzlabotu vietnes lietošanu — analītika tikai ar jūsu piekrišanu.","pr.t2c":"Lai izpildītu juridiskās un grāmatvedības saistības, ja piemērojams.",
   "pr.t3":"Sīkfaili un analītika","pr.t3p":"Obligāti nepieciešamie sīkfaili nodrošina vietnes darbību un iegaumē jūsu sīkfailu izvēli. Analītikas sīkfaili (piem., Google Analytics) darbojas tikai pēc jūsu piekrišanas un līdz tam neielādē izsekošanas skriptus. Izvēli varat mainīt jebkurā laikā.","pr.t3link":"Atvērt sīkfailu iestatījumus →",
-  "pr.t4":"Datu nodošana un glabāšana","pr.t4a":"Mēs nekad nepārdodam jūsu datus. Tie tiek nodoti tikai apstrādātājiem, kas uztur vietni un analītiku, pamatojoties uz datu apstrādes līgumiem.","pr.t4b":"Jautājumu dati tiek glabāti tikai tik ilgi, cik nepieciešams jūsu pieprasījuma izskatīšanai vai mūsu darījumu attiecībām, un pēc tam tiek dzēsti.","pr.t4c":"Daži apstrādātāji var darboties ārpus ES, piemērojot atbilstošas garantijas.",
+  "pr.t4":"Datu nodošana un glabāšana","pr.t4a":"Mēs nekad nepārdodam jūsu datus. Tie tiek nodoti tikai apstrādātājiem, kas uztur vietni un analītiku, pamatojoties uz datu apstrādes līgumiem.","pr.t4b":"Pieprasījumu datus dzēšam ne vēlāk kā 24 mēnešus pēc pēdējās sarakstes, ja vien tie nekļūst par līguma daļu vai nav jāglabā saskaņā ar likumu.","pr.t4c":"GitHub un Google apstrādā datus ASV, pamatojoties uz ES–ASV Datu privātuma regulējumu.",
   "pr.t5":"Jūsu tiesības","pr.t5p":"Saskaņā ar GDPR jūs varat pieprasīt piekļuvi saviem datiem, to labošanu vai dzēšanu, ierobežot vai iebilst pret apstrādi un pieprasīt datu pārnesamību. Jūs varat arī atsaukt piekrišanu un iesniegt sūdzību Datu valsts inspekcijā.",
   "pr.t6":"Sazināties ar pārzini","pr.t6a":"Kontakts",
-  "pr.m1":"Pēdējoreiz atjaunināts · 2026. gada 28. augusts","pr.m2":"Pārzinis · Inguz Navitas SIA","pr.m3":"Jurisdikcija · Latvija, ES (GDPR)",
+  "pr.m1":"Atjaunināts · 2026. gada 28. decembris","pr.m2":"Pārzinis · Inguz Navitas SIA","pr.m3":"Jurisdikcija · Latvija, ES (GDPR)",
   "foot.about":"Fizikas informēts MI sarežģītiem rūpnieciskiem procesiem. Mēs apvienojam fiziku, datus un mākslīgo intelektu, lai prognozētu, optimizētu un vadītu.",
   "foot.company":"Uzņēmums","foot.legal":"Juridiski","foot.cookie":"Sīkfailu iestatījumi",
   "ck.title":"Mēs cienām jūsu privātumu",
@@ -1821,6 +1830,9 @@ Object.assign(window.I18N.lv, {
   "ck.prefs":"Iestatījumi","ck.nec.btn":"Tikai nepieciešamie","ck.save":"Saglabāt izvēli","ck.all":"Piekrist visam"
 });
 Object.assign(window.I18N.ru, {
+  "skip": "Перейти к содержимому",
+  "pr.reg": "Рег. №",
+  "pr.t4d": "Получатели: GitHub, Inc. размещает этот сайт и в целях безопасности регистрирует IP-адреса посетителей; Google Ireland Ltd предоставляет аналитику только с вашего согласия; наш поставщик услуг электронной почты обрабатывает отправленные вами сообщения.",
   "brand.tag":"Физически информированный ИИ",
   "nav.how":"Как это работает","nav.technology":"Технология","nav.twin":"Цифровой двойник","nav.applications":"Применения","nav.approach":"Подход","nav.faq":"Вопросы","nav.team":"Команда","nav.cta":"Обсудить процесс",
   "how.eyebrow":"Как это работает","how.h2":"Один замкнутый контур, шесть шагов.","how.intro":"Проследите, как измерение проходит контур предиктивного управления — от физической установки через двойник PINN к действию, применяемому обратно к процессу.","how.center":"Замкнутый предиктивный контур",
@@ -1966,10 +1978,10 @@ Object.assign(window.I18N.ru, {
   "pr.t1":"Что мы собираем","pr.t1a":"Контактные данные, которые вы отправляете — имя, e-mail и содержание сообщения — при обращении по проекту.","pr.t1b":"Технические данные — IP-адрес, тип браузера и просмотренные страницы — собираются только через файлы cookie, на которые вы соглашаетесь.","pr.t1c":"Мы не собираем персональные данные особых категорий и сознательно не собираем данные детей.",
   "pr.t2":"Зачем мы их обрабатываем","pr.t2a":"Чтобы отвечать на запросы и обсуждать возможные инженерные работы (законные интересы / меры до заключения договора).","pr.t2b":"Чтобы понимать и улучшать использование сайта — аналитика только с вашего согласия.","pr.t2c":"Чтобы выполнять юридические и бухгалтерские обязательства, где применимо.",
   "pr.t3":"Cookie и аналитика","pr.t3p":"Строго необходимые файлы cookie обеспечивают работу сайта и запоминают ваш выбор в отношении cookie. Аналитические cookie (например, Google Analytics) работают только после вашего согласия и до этого не загружают скрипты отслеживания. Вы можете изменить выбор в любое время.","pr.t3link":"Открыть настройки cookie →",
-  "pr.t4":"Передача и хранение","pr.t4a":"Мы никогда не продаём ваши данные. Они передаются только обработчикам, обслуживающим сайт и аналитику по договорам обработки данных.","pr.t4b":"Данные запросов хранятся только столько, сколько необходимо для вашего обращения или наших деловых отношений, затем удаляются.","pr.t4c":"Некоторые обработчики могут работать за пределами ЕС при наличии надлежащих гарантий.",
+  "pr.t4":"Передача и хранение","pr.t4a":"Мы никогда не продаём ваши данные. Они передаются только обработчикам, обслуживающим сайт и аналитику по договорам обработки данных.","pr.t4b":"Данные обращений удаляются не позднее чем через 24 месяца после последней переписки, если они не становятся частью договора или не должны храниться по закону.","pr.t4c":"GitHub и Google обрабатывают данные в США на основании Рамочной программы ЕС–США по защите данных.",
   "pr.t5":"Ваши права","pr.t5p":"Согласно GDPR вы можете запросить доступ к своим данным, их исправление или удаление, ограничить обработку или возразить против неё и запросить переносимость данных. Вы также можете отозвать согласие и подать жалобу в Государственную инспекцию данных Латвии (Datu valsts inspekcija).",
   "pr.t6":"Связаться с контролёром","pr.t6a":"Контакт",
-  "pr.m1":"Обновлено · 28 августа 2026","pr.m2":"Контролёр · Inguz Navitas SIA","pr.m3":"Юрисдикция · Латвия, ЕС (GDPR)",
+  "pr.m1":"Обновлено · 28 декабря 2026","pr.m2":"Контролёр · Inguz Navitas SIA","pr.m3":"Юрисдикция · Латвия, ЕС (GDPR)",
   "foot.about":"Физически информированный ИИ для сложных промышленных процессов. Мы объединяем физику, данные и искусственный интеллект, чтобы прогнозировать, оптимизировать и управлять.",
   "foot.company":"Компания","foot.legal":"Правовое","foot.cookie":"Настройки cookie",
   "ck.title":"Мы ценим вашу конфиденциальность",
@@ -2246,7 +2258,6 @@ Object.assign(window.I18N.ru, {
         var md=document.querySelector('meta[name="description"]');
         if(md&&m.desc) md.setAttribute('content',m.desc);
       }
-      try{localStorage.setItem('in-lang',lang);}catch(e){}
       // reflect in URL (?lang=) without reload; en clears the param
       try{
         var u=new URL(window.location.href);
@@ -2278,6 +2289,7 @@ Object.assign(window.I18N.ru, {
       langMenu.querySelectorAll('[data-setlang]').forEach(function(b){
         b.addEventListener('click',function(){
           applyLang(b.getAttribute('data-setlang'));
+          try{localStorage.setItem('in-lang',b.getAttribute('data-setlang'));}catch(e){}
           langMenu.classList.remove('open');
           langBtn.setAttribute('aria-expanded','false');
         });
